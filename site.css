@@ -51,7 +51,7 @@ p,h1,h2,h3,figure,dl,dd,ul {margin:0}
 .brand-two {color:var(--red)}
 .brand small {font-size:13px;font-weight:900}
 nav {display:flex;gap:23px;font-size:14px;font-weight:900}
-nav a:hover,.sub-link:hover,.footer-links a:hover,.contact-bar a:hover {text-decoration:underline;text-underline-offset:4px}
+nav a:hover,.sub-link:hover,.contact-bar a:hover {text-decoration:underline;text-underline-offset:4px}
 .language {justify-self:end;display:flex;gap:2px;border:1px solid var(--blue);padding:2px}
 .language button {border:0;background:transparent;color:var(--blue);font-size:12px;font-weight:900;padding:4px 9px}
 .language button[aria-pressed=true] {color:var(--paper);background:var(--blue)}
@@ -126,11 +126,6 @@ h2 {font-size:clamp(34px,5.5vw,68px);font-weight:900;line-height:1.03;letter-spa
 .story {display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:28px 42px;border-top:1px solid var(--line)}
 .story h2 {font-size:clamp(28px,4vw,45px)}
 .story p {margin-bottom:0;max-width:52ch}
-footer {background:var(--blue);color:var(--paper)}
-.footer-inner {display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-block:21px}
-.footer-inner .brand b,.footer-inner .brand-two {color:inherit}
-.footer-links {display:flex;flex-wrap:wrap;gap:16px;font-size:13px}
-.footer-inner>small {font-size:11px}
 @media(max-width:990px) {
   .shell {width:calc(100% - 48px)}
   .hero-inner {grid-template-columns:minmax(0,1fr) minmax(0,.95fr)}
@@ -163,8 +158,6 @@ footer {background:var(--blue);color:var(--paper)}
   .food-gallery {grid-template-columns:1fr 1fr;gap:13px}
   .food-gallery .dish-photo:first-child {grid-column:1/-1}
   .story {display:grid;gap:16px;padding-block:26px 33px}
-  .footer-inner {align-items:flex-start;gap:12px}
-  .footer-inner>small {width:100%}
 }
 @media(max-width:385px) {
   .social-links {flex-wrap:wrap;row-gap:1px}
@@ -201,8 +194,6 @@ nav [aria-current=page] {color:var(--red);text-decoration:underline;text-decorat
 .page-home .mast {border-bottom:1px solid #c8c4ba}
 .page-home .mast,.page-om2bus .mast,.page-shoppers .mast {border-top-color:var(--blue)}
 .page-home .brand-two {color:inherit}
-.page-home footer {border-top:1px solid #c8c4ba;background:transparent;color:var(--ink)}
-.page-home .footer-inner {font-size:13px}
 .portal {padding-block:clamp(34px,5.5vw,76px) 54px}
 .portal h1,html[lang=en] .portal h1 {
   font-size:clamp(37px,7.5vw,106px);
@@ -256,7 +247,7 @@ html[lang=en] :is(.shop-hero,.page-shoppers .hero) h1 {
 :root {--latin:"Work Sans","Helvetica Neue",Arial,sans-serif}
 html[lang=en] body,
 [lang=en]:not(html),
-.brand b,.brand-nav,.footer-brand,.language,
+.brand b,.brand-nav,.language,
 .social-label,.contact-bar a {
   font-family:var(--latin);
 }
