@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://om2bus.com/sitemap.xml
