@@ -17,14 +17,17 @@ A bilingual fan-made website for **Om2bus**, a curry shop in Narimasu, and **Sho
 The site uses static HTML, CSS and JavaScript. From the repository root, run:
 
 ```sh
-python3 -m http.server 8000
+python3 tools/build.py
+python3 -m http.server 8000 --bind 127.0.0.1 --directory work/preview
 ```
 
 Open [localhost:8000](http://localhost:8000/). Use **JP** and **EN** to change language. An English page can also be opened directly with `?lang=en`.
 
 ## Updating the site
 
-Edit the HTML file for the relevant page. Shared styles and language switching live in `site.css` and `site.js`. Update the map links on `shoppers.html` when regular stops change. For last-minute changes, the page directs visitors to Shoppers' Instagram Stories.
+Use Python 3.8+ with no third-party dependencies. Edit the relevant `tools/templates/*.html.in` file. Shared styles and language switching live in `site.css` and `site.js`. Update the map links in `tools/templates/shoppers.html.in` when regular stops change. For last-minute changes, the page directs visitors to Shoppers' Instagram Stories.
+
+Run `python3 tools/sync_repo.py` to regenerate production HTML, sitemap and robots.txt. Verify with `python3 tools/sync_repo.py --check`. Commit source and output together. See [AGENTS.md](AGENTS.md) for release checks.
 
 GitHub Pages publishes the site from `main` at `om2bus.com`.
 
