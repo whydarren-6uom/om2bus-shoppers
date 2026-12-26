@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400..750&amp;family=Zen+Kaku+Gothic+New:wght@500;700;900&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css?v={{css_hash}}">
-<script src="site.js" defer></script>
+<script src="site.js?v={{js_hash}}" defer></script>
 </head>
 <body class="page-shoppers">
 <a class="skip" href="#main"><span lang="ja">本文へ移動</span><span lang="en">Skip to content</span></a>
@@ -46,7 +46,9 @@
       <div class="contact-actions"><a class="order-link" href="https://note.com/shoppers"><span lang="ja">note</span><span lang="en">note</span> <span class="external-arrow" aria-hidden="true"></span></a></div>
     </div></div>
 </header>
-<main id="main"><section class="hero" id="top" aria-labelledby="hero-title">
+<main id="main">
+<a class="holiday-banner" href="https://www.instagram.com/stories/shoppers_ny/"><span lang="ja">祝日は出店予定が変わることがあります。最新情報はInstagramストーリーズで。</span><span lang="en">Holiday stops may change. Check Instagram Stories for updates.</span> <span class="external-arrow" aria-hidden="true"></span></a>
+<section class="hero" id="top" aria-labelledby="hero-title">
   <div class="shell hero-inner">
     <div class="hero-copy">
       <p class="kicker"><span lang="ja">キッチンカー</span><span lang="en">Kitchen car</span></p>

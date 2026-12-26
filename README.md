@@ -38,3 +38,7 @@ The site references the original image URLs and credits each source on the page.
 - [Kitchen Car Gourmet Championship](https://kitchencar.jp/kitchencar/105/)
 - [Narimasu Channel](https://www.narimasu.tokyo/?p=63937)
 - [Om2bus on Demae-can](https://demae-can.com/shop/menu/3261795)
+
+## Holiday notices
+
+Both brand pages fetch the [Holidays JP calendar](https://holidays-jp.github.io/api/v1/date.json) on page load and Tokyo date changes. A bundled [Cabinet Office calendar](https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html) in site.js covers 2026–2027 offline. Public holidays prompt visitors to check Instagram. Only confirmed closures should override the regular schedule. The winter break and January 4 notice are specific to 2026–2027.

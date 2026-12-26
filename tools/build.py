@@ -13,6 +13,7 @@ ASSETS = ('site.css', 'site.js', 'om2bus-icon.png', 'om2bus-touch-icon.png',
 def render():
     origin = 'https://' + (ROOT / 'CNAME').read_text().strip()
     version = sha256((ROOT / 'site.css').read_bytes()).hexdigest()[:12]
+    js_version = sha256((ROOT / "site.js").read_bytes()).hexdigest()[:12]
     urls = []
     result = {}
     for name in PAGES:
@@ -20,7 +21,7 @@ def render():
         urls.append(url)
         template = ROOT / 'tools' / 'templates' / (name + '.in')
         html = template.read_text(encoding='utf-8').replace('{{canonical}}', url)
-        html = html.replace('{{css_hash}}', version)
+        html = html.replace('{{css_hash}}', version).replace('{{js_hash}}', js_version)
         if '{{' in html or 'noindex' in html.lower():
             raise ValueError('Check template placeholders and indexing in ' + name)
         result[name] = html

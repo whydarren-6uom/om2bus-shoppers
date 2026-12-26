@@ -495,3 +495,28 @@ html[lang=en] :is(.section-copy,.food-copy,.kitchen,.story) h2 {
     font-weight:500;
   }
 }
+
+.holiday-banner {
+  display:block;
+  padding:12px max(16px, 5vw);
+  background:var(--blue);
+  color:var(--paper);
+  text-align:center;
+  font-size:14px;
+  line-height:1.65;
+  font-weight:700;
+  text-wrap:balance;
+  overflow-wrap:anywhere;
+}
+.holiday-banner:hover,.holiday-note:hover {text-decoration:underline}
+.holiday-note,.venues a.holiday-note {
+  display:block;
+  color:var(--red);
+  font-size:14px;
+  line-height:1.55;
+  padding:5px 0;
+  font-weight:700;
+  overflow-wrap:anywhere;
+}
+.venues a.holiday-note {border-top:1px dashed var(--line);margin-top:4px}
+#hours-notice:not(:empty) {margin-bottom:8px}
