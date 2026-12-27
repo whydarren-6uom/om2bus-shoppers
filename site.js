@@ -89,7 +89,6 @@ if (banner) {
   const dateKey = date => date.toISOString().slice(0, 10);
   const closed = day => day >= '2026-12-28' && day <= '2027-01-03';
   const check = '2027-01-04';
-  const instagram = shop ? ['Instagram', 'Instagram'] : ['Instagramストーリーズ', 'Instagram Stories'];
   let lastDay;
 
   function notice(parent, ja, en) {
@@ -111,26 +110,31 @@ if (banner) {
     const start = Date.parse(today + 'T00:00:00Z');
     const dayAt = offset => dateKey(new Date(start + offset * 86400000));
     const weekday = new Date(start).getUTCDay();
-    const breaking = today >= '2026-12-26' && today <= '2027-01-03';
-    const confirmation = today === check;
+    const winterNotice = today >= '2026-12-26' && today <= (shop ? check : '2027-01-03');
     let copy = defaultCopy;
-    if (breaking) {
+    if (winterNotice) {
       const newYear = today >= '2027-01-01';
-      copy = [
-        (newYear ? 'あけましておめでとうございます！' : 'よいお年を！') +
-          ' 12月28日〜1月3日はお休みです。年始の予定は' + instagram[0] + 'で。',
-        (newYear ? 'Happy New Year!' : 'Happy holidays!') +
-          ' Closed Dec 28–Jan 3. Check ' + instagram[1] + ' for reopening updates.'
+      const ja = newYear ? 'あけましておめでとうございます！' : 'よいお年を！';
+      const en = newYear ? 'Happy New Year!' : 'Happy holidays!';
+      copy = shop ? [
+        ja + ' 年内は12月27日（日）まで、年始は1月5日（火）から営業します。',
+        en + ' Our last day of the year is Sun, Dec 27. We reopen Tue, Jan 5.'
+      ] : [
+        ja + ' 12月28日〜1月3日はお休みです。年始の予定はInstagramストーリーズで。',
+        en + ' Closed Dec 28–Jan 3. Check Instagram Stories for reopening updates.'
       ];
-    } else if (confirmation) {
-      copy = [shop ? '本日1月4日の営業はInstagramでご確認ください。' : '本日1月4日の出店はInstagramストーリーズでご確認ください。',
-        'Please check ' + instagram[1] + ' for today’s ' + (shop ? 'hours.' : 'stops.')];
+    } else if (!shop && today === check) {
+      copy = ['本日1月4日の出店はInstagramストーリーズでご確認ください。',
+        'Please check Instagram Stories for today’s stops.'];
     }
     banner.querySelectorAll('[lang]').forEach((el, i) => el.textContent = copy[i]);
     document.querySelectorAll('.holiday-note').forEach(el => el.remove());
     if (shop) {
-      if (breaking) notice(shop, '年末年始休業　12月28日〜1月3日', 'Closed Dec 28–Jan 3');
-      if (confirmation) notice(shop, '1月4日の営業はInstagramでご確認ください。', 'Jan 4 · Check Instagram for hours');
+      if (winterNotice) {
+        notice(shop, '12月27日（日）年内最終営業日', 'Dec 27 · Last day of the year');
+        notice(shop, '12月28日〜1月4日　年末年始休業', 'Dec 28–Jan 4 · Closed');
+        notice(shop, '1月5日（火）営業再開', 'Jan 5 · We reopen');
+      }
       for (let i = 0; i <= 7 - (weekday || 7); i++) {
         const day = dayAt(i);
         if (!holidays[day] || closed(day)) continue;
