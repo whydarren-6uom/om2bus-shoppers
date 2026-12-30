@@ -17,11 +17,19 @@ A bilingual fan-made website for **Om2bus**, a curry shop in Narimasu, and **Sho
 The site uses static HTML, CSS and JavaScript. From the repository root, run:
 
 ```sh
-python3 tools/build.py
-python3 -m http.server 8000 --bind 127.0.0.1 --directory work/preview
+python3 tools/check.py
+python3 -m http.server 3000 --bind 127.0.0.1 --directory work/preview
 ```
 
-Open [localhost:8000](http://localhost:8000/). Use **JP** and **EN** to change language. An English page can also be opened directly with `?lang=en`.
+Open [localhost:3000](http://localhost:3000/). Use **JP** and **EN** to change language. An English page can also be opened directly with `?lang=en`.
+
+## Codex Cloud
+
+Use the private om2bus-shoppers environment with the main branch. Run the
+offline check above from the repository root. In Cloud only, replace
+`127.0.0.1` with `0.0.0.0` to use the configured HTTP preview on port 3000.
+Serve only work/preview. See [AGENTS.md](AGENTS.md) for schedule changes,
+mobile testing and release checks.
 
 ## Updating the site
 
