@@ -30,6 +30,7 @@ offline check above from the repository root. In Cloud only, replace
 `127.0.0.1` with `0.0.0.0` to use the configured HTTP preview on port 3000.
 Serve only work/preview. See [AGENTS.md](AGENTS.md) for schedule changes,
 mobile testing and release checks.
+`tools/check.py` does not modify production pages.
 
 ## Updating the site
 
